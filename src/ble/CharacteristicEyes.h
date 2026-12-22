@@ -11,7 +11,7 @@ private:
 
 public:
     void begin(BLEService *service);
-    bool changed();
+    bool stateChanged();
     uint8_t state();
     void onWrite(BLECharacteristic *characteristic) override;
 };

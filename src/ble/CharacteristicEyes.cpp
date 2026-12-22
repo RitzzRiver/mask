@@ -1,6 +1,6 @@
 #include "CharacteristicEyes.h"
 #include "config/Config.h"
-#include "states/EyeState.h"
+#include "hardware/tft/EyeState.h"
 
 void CharacteristicEyes::begin(BLEService *service)
 {
@@ -19,14 +19,14 @@ void CharacteristicEyes::onWrite(BLECharacteristic *characteristic)
         return;
 
     uint8_t value = (uint8_t)data[0];
-    if (value >= EYES_COUNT)
+    if (value >= eyeState::COUNT)
         return;
 
     _state = (uint8_t)data[0];
     _new = true;
 };
 
-bool CharacteristicEyes::changed()
+bool CharacteristicEyes::stateChanged()
 {
     bool result = _new;
     _new = false;

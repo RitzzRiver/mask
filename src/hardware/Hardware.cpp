@@ -1,29 +1,25 @@
 #include "Hardware.h"
 #include "config/Config.h"
 
-Hardware::Hardware()
-    : _tftl(TFT_CS_L, TFT_DC, TFT_RST),
-      _tftr(TFT_CS_R, TFT_DC, TFT_RST)
-{
-}
-
-void Hardware::initEyesScreens()
-{
-    _tftl.init(_screenSizeX, _screenSizeY);
-    _tftr.init(_screenSizeX, _screenSizeY);
-    _tftl.setRotation(1);
-    _tftr.setRotation(1);
-}
+Hardware::Hardware() : _tftl(TFT_CS_L, TFT_DC, -1),
+                       _tftr(TFT_CS_R, TFT_DC, -1) {}
 
 void Hardware::initScreenPins()
 {
     pinMode(TFT_CS_L, OUTPUT);
     digitalWrite(TFT_CS_L, HIGH);
-
     pinMode(TFT_CS_R, OUTPUT);
     digitalWrite(TFT_CS_R, HIGH);
 
     _resetTFT();
+}
+
+void Hardware::initEyesScreens()
+{
+    tftl().init(SCREEN_SIZE_X, SCREEN_SIZE_Y);
+    tftr().init(SCREEN_SIZE_X, SCREEN_SIZE_Y);
+    tftl().setRotation(1);
+    tftr().setRotation(1);
 }
 
 void Hardware::_resetTFT()
@@ -37,12 +33,5 @@ void Hardware::_resetTFT()
     delay(150);
 }
 
-Adafruit_ST7789 &Hardware::tftl()
-{
-    return _tftl;
-}
-
-Adafruit_ST7789 &Hardware::tftr()
-{
-    return _tftr;
-}
+Adafruit_ST7789 &Hardware::tftl() { return _tftl; }
+Adafruit_ST7789 &Hardware::tftr() { return _tftr; }
