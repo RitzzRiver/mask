@@ -15,4 +15,5 @@ public:
     Adafruit_ST7789 eye_R();
     uint8_t state();
     void state(uint8_t state);
+    void changeEyesExpression();
 };

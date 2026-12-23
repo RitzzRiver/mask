@@ -3,6 +3,7 @@
 #include "assets/eye_open.h"
 #include "assets/eye_closed.h"
 #include "hardware/tft/Eyes.h"
+#include "Eyes.h"
 
 Eyes::Eyes(Adafruit_ST7789 &tftl, Adafruit_ST7789 &tftr)
     : _eye_L(tftl), _eye_R(tftr) {};
@@ -22,3 +23,32 @@ Adafruit_ST7789 Eyes::eye_L() { return _eye_L; }
 Adafruit_ST7789 Eyes::eye_R() { return _eye_R; }
 uint8_t Eyes::state() { return _state; }
 void Eyes::state(uint8_t state) { _state = state; }
+
+void Eyes::changeEyesExpression()
+{
+    switch (state())
+    {
+    case eyeState::NEUTRAL:
+        NeutralBlinking();
+        break;
+    case eyeState::HAPPY:
+        break;
+    case eyeState::SAD:
+        break;
+    case eyeState::MAD:
+        break;
+    case eyeState::SCARED:
+        break;
+    case eyeState::SURPRISED:
+        break;
+    case eyeState::DISGUSTED:
+        break;
+    case eyeState::CRYING:
+        break;
+    case eyeState::VOID:
+        break;
+    default:
+        Serial.printf("Not allowed state");
+        break;
+    }
+}
